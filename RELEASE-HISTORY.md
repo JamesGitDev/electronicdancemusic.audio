@@ -2,6 +2,10 @@
 
 The dates below come from the preserved archives in UTC. The linked commits were reconstructed during the GitHub import. A snapshot can be a staging candidate or a public release.
 
+## December 5, 2026
+
+- Documented the website source review and GitHub push cadence. `npm run check` verified the website build before syncing the documentation.
+
 ## November 26, 2026
 
 - **Behavior analytics.** Measure visible time, playback requests and starts, unmuted listening, buffering, and install interest after opt-in. Use the hostname and website revision to compare results.
