@@ -82,7 +82,8 @@ function fixture() {
 
 test('the active worker retains its page and bundle while the newer worker waits', async () => {
   const env = fixture();
-  env.servePage(first);
+  const bundleBody = "window.release = 'first';";
+  env.serve(async path => new Response(path.url === origin + '/' + firstBundle ? bundleBody : first));
   const active = env.load('first', firstBundle);
   await active.install();
 
@@ -94,7 +95,7 @@ test('the active worker retains its page and bundle while the newer worker waits
   env.goOffline();
   assert.equal(await (await active.request('/')).text(), first);
   assert.equal(await (await active.request('/index.html')).text(), first);
-  assert((await active.request('/' + firstBundle, 'cors')).ok);
+  assert.equal(await (await active.request('/' + firstBundle, 'cors')).text(), bundleBody);
   assert.equal(await active.request('/' + secondBundle, 'cors'), undefined);
 });
 
