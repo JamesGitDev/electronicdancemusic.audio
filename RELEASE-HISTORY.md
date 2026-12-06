@@ -4,6 +4,7 @@ The dates below come from the preserved archives in UTC. The linked commits were
 
 ## December 5, 2026
 
+- Made Play results in Search and Saved keep the current station playing when selected again. Chromium verified continuous House playback from both dialogs, resuming a paused station, and switching to a different station.
 - Kept Mute and Unmute available in the narrow player. Unmute restores the last audible level when the saved volume is zero. Chromium verified resizing while muted during playback and reloading at phone widths.
 - Kept the offline homepage and JavaScript in the same service worker release. In Chromium, two tabs retained working Play, search, and download controls after a JavaScript update while the replacement worker waited. The test cleared the browser HTTP cache and verified the new offline page after activation.
 - Documented the website source review and GitHub push cadence. `npm run check` verified the website build before syncing the documentation.
